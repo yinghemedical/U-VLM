@@ -109,8 +109,10 @@ checkpoints are available at
 | `abdomen_atlas_classification_3class` | AbdomenAtlas 3.0 | 3-class classification | 3 | [abdomen_atlas_classification_3class](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/abdomen_atlas_classification_3class) |
 
 Each stage directory contains one `fold_0/checkpoint_final.pth`, `plans.json`,
-and `dataset.json`; classification stages also include `classes.json`. Use the
-public `uvlm_inference seg` / `uvlm_inference cls` entry points.
+and `dataset.json`; classification stages also include `classes.json`.
+Segmentation stages include 10 prediction masks under `inference_examples/`;
+classification stages include a full `inference_results.csv`. Use the public
+`uvlm_inference seg` / `uvlm_inference cls` entry points.
 
 ---
 

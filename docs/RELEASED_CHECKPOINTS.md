@@ -74,7 +74,9 @@ https://huggingface.co/yinghemedical/U-VLM
 | `abdomen_atlas_classification_3class` | AbdomenAtlas 3.0 | 3-class classification | `checkpoint_final.pth` | [abdomen_atlas_classification_3class](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/abdomen_atlas_classification_3class) |
 
 Each stage directory contains one final-epoch checkpoint, `plans.json`, and
-`dataset.json`; classification stages also include `classes.json`. Use
+`dataset.json`; classification stages also include `classes.json`.
+Segmentation stages ship 10 prediction masks under `inference_examples/`;
+classification stages ship a full `inference_results.csv`. Use
 `uvlm_inference seg` and `uvlm_inference cls` to run them.
 
 ## Inference Outputs
