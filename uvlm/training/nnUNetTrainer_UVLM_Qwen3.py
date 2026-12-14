@@ -45,8 +45,9 @@ class nnUNetTrainer_UVLM_Qwen3(nnUNetTrainer_UVLM):
         self.load_in_4bit = self.configuration_manager.network_arch_init_kwargs.get('load_in_4bit', False)
 
         # LLM model path
+        default_llm_path = os.environ.get('UVLM_QWEN3_MODEL_PATH', '/path/to/Qwen3-4B')
         self.llm_model_path = self.configuration_manager.network_arch_init_kwargs.get(
-            'llm_model_path', '/yinghepool/shipengcheng/Dataset/nnUNet/nnUNet_raw/Qwen3-4B')
+            'llm_model_path', default_llm_path)
 
         self.print_to_log_file(f"Qwen3 Trainer initialized:")
         self.print_to_log_file(f"  - LLM model path: {self.llm_model_path}")
