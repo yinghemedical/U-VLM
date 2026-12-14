@@ -50,12 +50,21 @@ def parse_gpu_config(raw: str) -> Dict[int, int]:
 
 
 def build_output_paths(args) -> Tuple[str, str, str]:
-    """Build model and output paths from args."""
-    model_dir = join(
-        args.base_results_dir,
-        args.dataset_name,
-        f"{args.trainer_name}__{args.plans_name}__{args.configuration_name}"
-    )
+    """Build model and output paths from args.
+
+    An explicit ``--model-dir`` wins over the nnU-Net results layout. This lets
+    released checkpoints be used directly, without recreating the
+    ``nnUNet_results/Dataset/Trainer__Plans__Config`` directory structure.
+    """
+    explicit_model_dir = getattr(args, "model_dir", None)
+    if explicit_model_dir:
+        model_dir = explicit_model_dir
+    else:
+        model_dir = join(
+            args.base_results_dir,
+            args.dataset_name,
+            f"{args.trainer_name}__{args.plans_name}__{args.configuration_name}"
+        )
     output_dir = join(model_dir, args.output_suffix)
     output_csv = join(output_dir, "results.csv")
     return model_dir, output_dir, output_csv

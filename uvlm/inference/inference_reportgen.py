@@ -452,6 +452,9 @@ def parse_args():
                         help="Fold number")
     parser.add_argument("--checkpoint-name", default=DEFAULTS["checkpoint_name"],
                         help="Checkpoint filename")
+    parser.add_argument("--model-dir", default=None,
+                        help="Direct model directory containing fold_0/checkpoint_final.pth; "
+                             "overrides the nnUNet_results layout")
     parser.add_argument("--base-results-dir", default=DEFAULTS["base_results_dir"],
                         help="Base directory for nnUNet results")
 
