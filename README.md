@@ -24,6 +24,9 @@ We propose U-VLM, which enables hierarchical vision-language modeling in both tr
 ---
 
 ## Latest Updates
+- **Dec 14, 2026**: Released Stage 1 segmentation and Stage 2 classification
+  weights under
+  [`stages/`](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages).
 - **Nov 16, 2026**: Released retrained CT-RATE and AbdomenAtlas 3.0 weights,
   prediction CSVs, and updated metrics on
   [Hugging Face](https://huggingface.co/yinghemedical/U-VLM).
@@ -98,12 +101,12 @@ Segmentation-pretraining (Stage 1) and classification-pretraining (Stage 2)
 checkpoints are available at
 [`yinghemedical/U-VLM`](https://huggingface.co/yinghemedical/U-VLM):
 
-| Stage | Dataset | Task | Weights |
-|---|---|---|---|
-| `ct_rate_segmentation_48class` | CT-RATE | chest CT segmentation | [ct_rate_segmentation_48class](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/ct_rate_segmentation_48class) |
-| `ct_rate_classification_18class` | CT-RATE | 18-class classification | [ct_rate_classification_18class](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/ct_rate_classification_18class) |
-| `abdomen_atlas_segmentation_15class` | AbdomenAtlas 3.0 | abdominal CT segmentation | [abdomen_atlas_segmentation_15class](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/abdomen_atlas_segmentation_15class) |
-| `abdomen_atlas_classification_3class` | AbdomenAtlas 3.0 | 3-class classification | [abdomen_atlas_classification_3class](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/abdomen_atlas_classification_3class) |
+| Stage | Dataset | Task | Classes | Weights |
+|---|---|---|---|---|
+| `ct_rate_segmentation_48class` | CT-RATE | chest CT segmentation | 48 | [ct_rate_segmentation_48class](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/ct_rate_segmentation_48class) |
+| `ct_rate_classification_18class` | CT-RATE | 18-class classification | 18 | [ct_rate_classification_18class](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/ct_rate_classification_18class) |
+| `abdomen_atlas_segmentation_15class` | AbdomenAtlas 3.0 | abdominal CT segmentation | 15 | [abdomen_atlas_segmentation_15class](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/abdomen_atlas_segmentation_15class) |
+| `abdomen_atlas_classification_3class` | AbdomenAtlas 3.0 | 3-class classification | 3 | [abdomen_atlas_classification_3class](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/abdomen_atlas_classification_3class) |
 
 Each stage directory contains one `fold_0/checkpoint_final.pth`, `plans.json`,
 and `dataset.json`; classification stages also include `classes.json`. Use the
