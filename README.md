@@ -96,17 +96,17 @@ details. Code is Apache-2.0; released weights are CC BY-NC 4.0
 
 Segmentation-pretraining (Stage 1) and classification-pretraining (Stage 2)
 checkpoints are available at
-[`yinghemedical/U-VLM-Stages`](https://huggingface.co/yinghemedical/U-VLM-Stages):
+[`yinghemedical/U-VLM`](https://huggingface.co/yinghemedical/U-VLM):
 
 | Stage | Dataset | Task | Weights |
 |---|---|---|---|
-| `ct_seg` | CT-RATE | chest CT segmentation | [ct_seg](https://huggingface.co/yinghemedical/U-VLM-Stages/tree/main/stages/ct_seg) |
-| `ct_cls` | CT-RATE | 18-class classification | [ct_cls](https://huggingface.co/yinghemedical/U-VLM-Stages/tree/main/stages/ct_cls) |
-| `abd_seg` | AbdomenAtlas 3.0 | abdominal CT segmentation | [abd_seg](https://huggingface.co/yinghemedical/U-VLM-Stages/tree/main/stages/abd_seg) |
-| `abd_cls` | AbdomenAtlas 3.0 | 3-class classification | [abd_cls](https://huggingface.co/yinghemedical/U-VLM-Stages/tree/main/stages/abd_cls) |
+| `ct_seg` | CT-RATE | chest CT segmentation | [ct_seg](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/ct_seg) |
+| `ct_cls` | CT-RATE | 18-class classification | [ct_cls](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/ct_cls) |
+| `abd_seg` | AbdomenAtlas 3.0 | abdominal CT segmentation | [abd_seg](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/abd_seg) |
+| `abd_cls` | AbdomenAtlas 3.0 | 3-class classification | [abd_cls](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/abd_cls) |
 
-Each stage directory contains one `checkpoint_final.pth`, `plans.json`, and
-`dataset.json`; classification stages also include `classes.json`. Use the
+Each stage directory contains one `fold_0/checkpoint_final.pth`, `plans.json`,
+and `dataset.json`; classification stages also include `classes.json`. Use the
 public `uvlm_inference seg` / `uvlm_inference cls` entry points.
 
 ---
@@ -324,19 +324,19 @@ it. CT-RATE reports are narrative; AbdomenAtlas reports are structured
 Stage checkpoints use the same entry points:
 
 ```bash
-hf download yinghemedical/U-VLM-Stages --repo-type model --local-dir /path/to/uvlm_stages
+hf download yinghemedical/U-VLM --repo-type model --local-dir /path/to/uvlm_weights
 
 # CT-RATE segmentation
 uvlm_inference seg \
     --csv-path /path/to/test.csv \
-    --model-dir /path/to/uvlm_stages/stages/ct_seg \
+    --model-dir /path/to/uvlm_weights/stages/ct_seg \
     --output-dir /path/to/output/ct_seg \
     --gpu-config "0:1"
 
 # CT-RATE classification
 uvlm_inference cls \
     --csv-path /path/to/test.csv \
-    --model-dir /path/to/uvlm_stages/stages/ct_cls \
+    --model-dir /path/to/uvlm_weights/stages/ct_cls \
     --output-dir /path/to/output/ct_cls \
     --gpu-config "0:1"
 ```

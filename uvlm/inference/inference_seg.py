@@ -30,6 +30,28 @@ from batchgenerators.utilities.file_and_folder_operations import maybe_mkdir_p
 from nnunetv2.inference.predict_from_raw_data import nnUNetPredictor
 from uvlm.inference.inference_utils import load_val_case_ids, filter_df_by_val_cases
 
+# nnU-Net only searches its own trainer package. The U-VLM segmentation
+# trainers live in uvlm.training, so extend the lookup as a compatibility
+# shim before initialize_from_trained_model_folder() runs.
+import importlib
+import nnunetv2.inference.predict_from_raw_data as _nn_predict
+
+_original_find_trainer = _nn_predict.recursive_find_python_class
+
+
+def _find_trainer_with_uvlm(folder, class_name, module):
+    trainer = _original_find_trainer(folder, class_name, module)
+    if trainer is not None:
+        return trainer
+    try:
+        mod = importlib.import_module(f'uvlm.training.{class_name}')
+    except ImportError:
+        return None
+    return getattr(mod, class_name, None)
+
+
+_nn_predict.recursive_find_python_class = _find_trainer_with_uvlm
+
 
 # ==================== Data Loading ====================
 

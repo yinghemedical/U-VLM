@@ -203,8 +203,14 @@ class nnUNetTrainer_ResEncoderUNet(nnUNetTrainer):
         sig = inspect.signature(ResEncoderUNet.__init__)
         valid_params = set(sig.parameters.keys()) - {'self'}
         filtered_kwargs = {k: v for k, v in architecture_kwargs.items() if k in valid_params}
+        # These are passed explicitly below; remove them from the plan kwargs
+        # to avoid duplicate keyword arguments when nnUNetPredictor builds the
+        # network from a checkpoint.
+        filtered_kwargs.pop('input_channels', None)
+        filtered_kwargs.pop('num_classes', None)
 
         filtered_out = set(architecture_kwargs.keys()) - set(filtered_kwargs.keys())
+        filtered_out -= {'input_channels', 'num_classes'}
         if filtered_out and int(os.environ.get('LOCAL_RANK', '0')) == 0:
             print(f"Filtered out unsupported arguments for ResEncoderUNet: {filtered_out}")
 
