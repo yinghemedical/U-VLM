@@ -24,7 +24,7 @@ Report-generation weights:
 Stage weights:
 
 - [yinghemedical/U-VLM](https://huggingface.co/yinghemedical/U-VLM)
-  — `stages/ct_seg`, `stages/ct_cls`, `stages/abd_seg`, `stages/abd_cls`
+  — `stages/ct_rate_segmentation_48class`, `stages/ct_rate_classification_18class`, `stages/abdomen_atlas_segmentation_15class`, `stages/abdomen_atlas_classification_3class`
 
 Prediction files used by the examples below:
 

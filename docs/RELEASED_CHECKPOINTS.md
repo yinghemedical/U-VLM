@@ -16,10 +16,10 @@ only).
 |---|---|---|
 | CT-RATE report | [yinghemedical/U-VLM](https://huggingface.co/yinghemedical/U-VLM) | `Dataset1131_CT-RATE/nnUNetTrainer_UVLM__CTRATE_report_192x256x256_clsseg_bal_aug_ds_fr_narr__3d_fullres/fold_0/checkpoint_final.pth` |
 | AbdomenAtlas report | [yinghemedical/U-VLM](https://huggingface.co/yinghemedical/U-VLM) | `Dataset1141_AbdomenAtlas3.0Mini/nnUNetTrainer_UVLM__ABDOMEN_report_192x256x256_clsseg_seg_coarse_lesion_bal_aug_ds_fr_struct__3d_fullres/fold_0/checkpoint_final.pth` |
-| CT-RATE segmentation | [yinghemedical/U-VLM](https://huggingface.co/yinghemedical/U-VLM) | `stages/ct_seg/fold_0/checkpoint_final.pth` |
-| CT-RATE classification | [yinghemedical/U-VLM](https://huggingface.co/yinghemedical/U-VLM) | `stages/ct_cls/fold_0/checkpoint_final.pth` |
-| AbdomenAtlas segmentation | [yinghemedical/U-VLM](https://huggingface.co/yinghemedical/U-VLM) | `stages/abd_seg/fold_0/checkpoint_final.pth` |
-| AbdomenAtlas classification | [yinghemedical/U-VLM](https://huggingface.co/yinghemedical/U-VLM) | `stages/abd_cls/fold_0/checkpoint_final.pth` |
+| CT-RATE segmentation | [yinghemedical/U-VLM](https://huggingface.co/yinghemedical/U-VLM) | `stages/ct_rate_segmentation_48class/fold_0/checkpoint_final.pth` |
+| CT-RATE classification | [yinghemedical/U-VLM](https://huggingface.co/yinghemedical/U-VLM) | `stages/ct_rate_classification_18class/fold_0/checkpoint_final.pth` |
+| AbdomenAtlas segmentation | [yinghemedical/U-VLM](https://huggingface.co/yinghemedical/U-VLM) | `stages/abdomen_atlas_segmentation_15class/fold_0/checkpoint_final.pth` |
+| AbdomenAtlas classification | [yinghemedical/U-VLM](https://huggingface.co/yinghemedical/U-VLM) | `stages/abdomen_atlas_classification_3class/fold_0/checkpoint_final.pth` |
 
 ## [CT-RATE](https://huggingface.co/datasets/ibrahimhamamci/CT-RATE)
 
@@ -68,10 +68,10 @@ https://huggingface.co/yinghemedical/U-VLM
 
 | Stage | Dataset | Task | Checkpoint | Weights |
 |---|---|---|---|---|
-| `ct_seg` | CT-RATE | chest CT segmentation | `checkpoint_final.pth` | [ct_seg](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/ct_seg) |
-| `ct_cls` | CT-RATE | 18-class classification | `checkpoint_final.pth` | [ct_cls](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/ct_cls) |
-| `abd_seg` | AbdomenAtlas 3.0 | abdominal CT segmentation | `checkpoint_final.pth` | [abd_seg](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/abd_seg) |
-| `abd_cls` | AbdomenAtlas 3.0 | 3-class classification | `checkpoint_final.pth` | [abd_cls](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/abd_cls) |
+| `ct_rate_segmentation_48class` | CT-RATE | chest CT segmentation | `checkpoint_final.pth` | [ct_rate_segmentation_48class](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/ct_rate_segmentation_48class) |
+| `ct_rate_classification_18class` | CT-RATE | 18-class classification | `checkpoint_final.pth` | [ct_rate_classification_18class](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/ct_rate_classification_18class) |
+| `abdomen_atlas_segmentation_15class` | AbdomenAtlas 3.0 | abdominal CT segmentation | `checkpoint_final.pth` | [abdomen_atlas_segmentation_15class](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/abdomen_atlas_segmentation_15class) |
+| `abdomen_atlas_classification_3class` | AbdomenAtlas 3.0 | 3-class classification | `checkpoint_final.pth` | [abdomen_atlas_classification_3class](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/abdomen_atlas_classification_3class) |
 
 Each stage directory contains one final-epoch checkpoint, `plans.json`, and
 `dataset.json`; classification stages also include `classes.json`. Use

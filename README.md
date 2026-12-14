@@ -100,10 +100,10 @@ checkpoints are available at
 
 | Stage | Dataset | Task | Weights |
 |---|---|---|---|
-| `ct_seg` | CT-RATE | chest CT segmentation | [ct_seg](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/ct_seg) |
-| `ct_cls` | CT-RATE | 18-class classification | [ct_cls](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/ct_cls) |
-| `abd_seg` | AbdomenAtlas 3.0 | abdominal CT segmentation | [abd_seg](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/abd_seg) |
-| `abd_cls` | AbdomenAtlas 3.0 | 3-class classification | [abd_cls](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/abd_cls) |
+| `ct_rate_segmentation_48class` | CT-RATE | chest CT segmentation | [ct_rate_segmentation_48class](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/ct_rate_segmentation_48class) |
+| `ct_rate_classification_18class` | CT-RATE | 18-class classification | [ct_rate_classification_18class](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/ct_rate_classification_18class) |
+| `abdomen_atlas_segmentation_15class` | AbdomenAtlas 3.0 | abdominal CT segmentation | [abdomen_atlas_segmentation_15class](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/abdomen_atlas_segmentation_15class) |
+| `abdomen_atlas_classification_3class` | AbdomenAtlas 3.0 | 3-class classification | [abdomen_atlas_classification_3class](https://huggingface.co/yinghemedical/U-VLM/tree/main/stages/abdomen_atlas_classification_3class) |
 
 Each stage directory contains one `fold_0/checkpoint_final.pth`, `plans.json`,
 and `dataset.json`; classification stages also include `classes.json`. Use the
@@ -329,19 +329,19 @@ hf download yinghemedical/U-VLM --repo-type model --local-dir /path/to/uvlm_weig
 # CT-RATE segmentation
 uvlm_inference seg \
     --csv-path /path/to/test.csv \
-    --model-dir /path/to/uvlm_weights/stages/ct_seg \
-    --output-dir /path/to/output/ct_seg \
+    --model-dir /path/to/uvlm_weights/stages/ct_rate_segmentation_48class \
+    --output-dir /path/to/output/ct_rate_segmentation_48class \
     --gpu-config "0:1"
 
 # CT-RATE classification
 uvlm_inference cls \
     --csv-path /path/to/test.csv \
-    --model-dir /path/to/uvlm_weights/stages/ct_cls \
-    --output-dir /path/to/output/ct_cls \
+    --model-dir /path/to/uvlm_weights/stages/ct_rate_classification_18class \
+    --output-dir /path/to/output/ct_rate_classification_18class \
     --gpu-config "0:1"
 ```
 
-The abdomen stages (`abd_seg`, `abd_cls`) follow the same pattern.
+The abdomen stages (`abdomen_atlas_segmentation_15class`, `abdomen_atlas_classification_3class`) follow the same pattern.
 
 ### Evaluation
 
