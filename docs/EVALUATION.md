@@ -86,6 +86,12 @@ The paper used the official `deepseek-chat` endpoint. The API alias is a moving
 target; pass `--llm-model` explicitly and record the evaluation date if exact
 reproduction matters.
 
+Tested on 2026-12-14: `deepseek-chat` is still accepted, but the API response
+reports `deepseek-flash`; it no longer resolves to the paper-time V3.2
+snapshot. `deepseek-flash` and `deepseek-v4-pro` also work for label
+extraction. The current endpoints may emit reasoning tokens; the extractor
+parses the final message content.
+
 ### Output
 
 `metrics_report_f1.json` contains:
