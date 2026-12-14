@@ -81,8 +81,19 @@ def compute_dice(pred: np.ndarray, gt: np.ndarray, num_classes: int) -> dict:
     return dice_scores
 
 
-def evaluate_seg(predictions_json: str, gt_csv: str, output_dir: str, id_col: str = 'series_id'):
-    """Evaluate segmentation - compute Dice from predictions and GT."""
+def evaluate_seg(
+    predictions_json: str,
+    gt_csv: str,
+    output_dir: str,
+    id_col: str = 'series_id',
+    num_classes: int | None = None,
+):
+    """Evaluate segmentation - compute Dice from predictions and GT.
+
+    ``num_classes`` should include the background label (e.g. 49 for CT-RATE
+    and 16 for AbdomenAtlas 3.0). When omitted, it is inferred per case from
+    the maximum label present in the prediction or GT.
+    """
     with open(predictions_json) as f:
         data = json.load(f)
 
@@ -131,9 +142,11 @@ def evaluate_seg(predictions_json: str, gt_csv: str, output_dir: str, id_col: st
         if pred_arr.shape != gt_arr.shape:
             gt_arr = gt_arr.T  # Transpose to match
 
-        # Compute Dice (assume max 48 classes)
-        num_classes = 48
-        dice_scores = compute_dice(pred_arr, gt_arr, num_classes)
+        # Compute Dice. ``num_classes`` includes background.
+        case_num_classes = num_classes
+        if case_num_classes is None:
+            case_num_classes = int(max(int(pred_arr.max()), int(gt_arr.max()))) + 1
+        dice_scores = compute_dice(pred_arr, gt_arr, case_num_classes)
         all_dice_scores[identifier] = dice_scores
 
     if not all_dice_scores:
@@ -157,6 +170,7 @@ def evaluate_seg(predictions_json: str, gt_csv: str, output_dir: str, id_col: st
     result = {
         "task": "segmentation",
         "cases": len(all_dice_scores),
+        "num_classes": int(num_classes) if num_classes is not None else (max(all_classes) + 1 if all_classes else 0),
         "mean_dice": float(mean_dice),
         "per_class_dice": per_class_dice
     }

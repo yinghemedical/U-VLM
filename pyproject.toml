@@ -72,6 +72,10 @@ uvlm_evaluate = "uvlm.evaluation.__main__:main"
 quantization = [
     "bitsandbytes>=0.41.0"
 ]
+evaluation = [
+    "openai>=1.0",
+    "pycocoevalcap",
+]
 dev = [
     "black",
     "ruff",

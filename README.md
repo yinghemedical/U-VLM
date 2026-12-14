@@ -76,10 +76,10 @@ U-VLM achieves F1 of 0.414 and BLEU-mean of 0.349 on [CT-RATE](https://huggingfa
 Final-epoch checkpoints are available at
 [`yinghemedical/U-VLM`](https://huggingface.co/yinghemedical/U-VLM):
 
-| Dataset | F1 | BLEU-mean |
-|---|---:|---:|
-| [CT-RATE](https://huggingface.co/datasets/ibrahimhamamci/CT-RATE) | 0.4506 | 0.3404 |
-| [AbdomenAtlas 3.0 (structured)](https://huggingface.co/datasets/AbdomenAtlas/AbdomenAtlas3.0Mini) | 0.5791 | 0.4337 |
+| Dataset | F1 | BLEU-mean | Weights |
+|---|---:|---:|---|
+| [CT-RATE](https://huggingface.co/datasets/ibrahimhamamci/CT-RATE) | 0.4506 | 0.3404 | [checkpoint](https://huggingface.co/yinghemedical/U-VLM/tree/main/Dataset1131_CT-RATE/nnUNetTrainer_UVLM__CTRATE_report_192x256x256_clsseg_bal_aug_ds_fr_narr__3d_fullres) |
+| [AbdomenAtlas 3.0 (structured)](https://huggingface.co/datasets/AbdomenAtlas/AbdomenAtlas3.0Mini) | 0.5791 | 0.4337 | [checkpoint](https://huggingface.co/yinghemedical/U-VLM/tree/main/Dataset1141_AbdomenAtlas3.0Mini/nnUNetTrainer_UVLM__ABDOMEN_report_192x256x256_clsseg_seg_coarse_lesion_bal_aug_ds_fr_struct__3d_fullres) |
 
 Full four-column inference outputs are available at
 [`inference_results/`](https://huggingface.co/yinghemedical/U-VLM/tree/main/inference_results):
@@ -91,6 +91,23 @@ the full validation/test splits with `max_new_tokens=512`. See
 [`docs/RELEASED_CHECKPOINTS.md`](docs/RELEASED_CHECKPOINTS.md) for evaluation
 details. Code is Apache-2.0; released weights are CC BY-NC 4.0
 (non-commercial use only).
+
+### Stage Checkpoints
+
+Segmentation-pretraining (Stage 1) and classification-pretraining (Stage 2)
+checkpoints are available at
+[`yinghemedical/U-VLM-Stages`](https://huggingface.co/yinghemedical/U-VLM-Stages):
+
+| Stage | Dataset | Task | Weights |
+|---|---|---|---|
+| `ct_seg` | CT-RATE | chest CT segmentation | [ct_seg](https://huggingface.co/yinghemedical/U-VLM-Stages/tree/main/stages/ct_seg) |
+| `ct_cls` | CT-RATE | 18-class classification | [ct_cls](https://huggingface.co/yinghemedical/U-VLM-Stages/tree/main/stages/ct_cls) |
+| `abd_seg` | AbdomenAtlas 3.0 | abdominal CT segmentation | [abd_seg](https://huggingface.co/yinghemedical/U-VLM-Stages/tree/main/stages/abd_seg) |
+| `abd_cls` | AbdomenAtlas 3.0 | 3-class classification | [abd_cls](https://huggingface.co/yinghemedical/U-VLM-Stages/tree/main/stages/abd_cls) |
+
+Each stage directory contains one `checkpoint_final.pth`, `plans.json`, and
+`dataset.json`; classification stages also include `classes.json`. Use the
+public `uvlm_inference seg` / `uvlm_inference cls` entry points.
 
 ---
 
@@ -304,23 +321,53 @@ is already `192×256×256` is used as-is. Output is `results.csv` with a
 it. CT-RATE reports are narrative; AbdomenAtlas reports are structured
 (`report_structured`).
 
+Stage checkpoints use the same entry points:
+
+```bash
+hf download yinghemedical/U-VLM-Stages --repo-type model --local-dir /path/to/uvlm_stages
+
+# CT-RATE segmentation
+uvlm_inference seg \
+    --csv-path /path/to/test.csv \
+    --model-dir /path/to/uvlm_stages/stages/ct_seg \
+    --output-dir /path/to/output/ct_seg \
+    --gpu-config "0:1"
+
+# CT-RATE classification
+uvlm_inference cls \
+    --csv-path /path/to/test.csv \
+    --model-dir /path/to/uvlm_stages/stages/ct_cls \
+    --output-dir /path/to/output/ct_cls \
+    --gpu-config "0:1"
+```
+
+The abdomen stages (`abd_seg`, `abd_cls`) follow the same pattern.
+
 ### Evaluation
 
 ```bash
-# Segmentation (Dice)
+# Segmentation (Dice; --num-classes includes background)
 uvlm_evaluate seg \
-    --gt-csv gt.csv --predictions predictions.json --output-dir results/
+    --gt-csv gt.csv --predictions predictions.json \
+    --num-classes 49 --output-dir results/
 
 # Classification (F1 / Recall / Precision per class)
 uvlm_evaluate cls \
     --gt-csv gt.csv --pred-csv predictions.csv --output-dir results/
 
-# Report generation (BLEU)
+# Report generation (BLEU only)
 uvlm_evaluate report \
     --gt-csv gt.csv --pred-csv predictions.csv --output-dir results/
+
+# Report generation with report-level F1
+uvlm_evaluate report \
+    --gt-csv gt.csv --pred-csv predictions.csv \
+    --f1-extractor deepseek --output-dir results/
 ```
 
-Output: `metrics_seg.json`, `metrics_cls.json`, or `metrics_nlg.json`.
+Output: `metrics_seg.json`, `metrics_cls.json`, `metrics_nlg.json`, or
+`metrics_report_f1.json`. See [`docs/EVALUATION.md`](docs/EVALUATION.md) for
+the RadBERT and DeepSeek extractors.
 
 ---
 
